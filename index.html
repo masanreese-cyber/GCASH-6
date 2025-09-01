@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fidelity Investment Company - Profit Activation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2b5876, #4e4376);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header {
+            background: #0053a0;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .message {
+            background: #f8f9fa;
+            border-left: 4px solid #0053a0;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+        
+        .message h2 {
+            color: #0053a0;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .countdown-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .countdown {
+            font-size: 42px;
+            font-weight: 700;
+            color: #0053a0;
+            margin: 15px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #0053a0, #00a8ff);
+            width: 100%;
+        }
+        
+        .button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #0053a0;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-align: center;
+        }
+        
+        .button:hover {
+            background: #003d7a;
+        }
+        
+        .success-icon {
+            color: #28a745;
+            font-size: 60px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .failure-page {
+            display: none;
+            text-align: center;
+        }
+        
+        .failure-icon {
+            color: #dc3545;
+            font-size: 60px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .contact {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #6c757d;
+            text-align: center;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo span {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0053a0;
+        }
+        
+        .status {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        
+        .try-again-btn {
+            background: #dc3545;
+            margin-top: 15px;
+        }
+        
+        .try-again-btn:hover {
+            background: #bd2130;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Fidelity Investment Company</h1>
+            <p>Secure • Stable • Profitable</p>
+        </div>
+        
+        <div class="content">
+            <div class="logo">
+                <span>FIDELITY</span>
+            </div>
+            
+            <div id="activation-page">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                
+                <div class="message">
+                    <h2>Profit Activation Notification</h2>
+                    <p>Dear Investor, your profit has been activated. You will receive your profit when this process is completed.</p>
+                </div>
+                
+                <div class="countdown-container">
+                    <p>Processing will be completed in:</p>
+                    <div class="countdown" id="countdown">50</div>
+                    <p>seconds</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    
+                    <div class="status">
+                        <span>Initiated</span>
+                        <span>Processing</span>
+                        <span>Completed</span>
+                    </div>
+                </div>
+                
+                <button class="button" id="countdown-button">
+                    <i class="fas fa-spinner fa-spin"></i> You will receive your profit in <span id="countdown-text">50</span> seconds
+                </button>
+                
+                <div class="contact">
+                    <p>If you have any questions, contact our support team at support@fidelityinvestment.com</p>
+                </div>
+            </div>
+            
+            <div id="failure-page" class="failure-page">
+                <div class="failure-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                
+                <div class="message">
+                    <h2>Transaction Failed</h2>
+                    <p>Failed to send profit because your payment was late. Please try again to receive your profits.</p>
+                </div>
+                
+                <button class="button try-again-btn" id="try-again-button">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+                
+                <div class="contact">
+                    <p>For assistance, contact our support team at support@fidelityinvestment.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const activationPage = document.getElementById('activation-page');
+            const failurePage = document.getElementById('failure-page');
+            const countdownElement = document.getElementById('countdown');
+            const countdownText = document.getElementById('countdown-text');
+            const progressBar = document.getElementById('progress');
+            const tryAgainButton = document.getElementById('try-again-button');
+            
+            let seconds = 50;
+            let countdownInterval;
+            
+            // Function to update the countdown
+            function updateCountdown() {
+                countdownElement.textContent = seconds;
+                countdownText.textContent = seconds;
+                
+                // Update progress bar width
+                progressBar.style.width = (seconds * 2) + '%';
+                
+                if (seconds === 0) {
+                    clearInterval(countdownInterval);
+                    // Show failure page after countdown completes
+                    activationPage.style.display = 'none';
+                    failurePage.style.display = 'block';
+                    return;
+                }
+                
+                seconds--;
+            }
+            
+            // Start the countdown
+            countdownInterval = setInterval(updateCountdown, 1000);
+            
+            // Make the "Try Again" button non-functional as requested
+            tryAgainButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('System is currently processing your request. Please try again later.');
+            });
+        });
+    </script>
+</body>
+</html>
